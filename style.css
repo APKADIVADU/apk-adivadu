@@ -1,0 +1,861 @@
+/* --- CLASSIC THEME VARIABLES --- */
+:root {
+    --navy: #1A237E;
+    --orange: #E64A19;
+    --maroon: #800000;
+    --white: #FFFFFF;
+    --light-bg: #F4F6F8;
+    --text-dark: #333333;
+    --text-light: #666666;
+}
+
+/* --- GLOBAL STYLES --- */
+body { 
+    font-family: 'Open Sans', sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    color: var(--text-dark);
+    background-color: var(--light-bg);
+    overflow-x: hidden; /* Prevents horizontal scrolling on phones */
+}
+
+.malayalam-text { 
+    font-family: 'Manjari', 'Noto Sans Malayalam', sans-serif !important; 
+}
+
+/* --- HEADER & NAVIGATION --- */
+.header { 
+    background-color: var(--navy); 
+    color: var(--white); 
+    padding: 15px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo { 
+    font-weight: 700; 
+    font-size: 20px; 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 0;
+    transition: color 0.3s;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-menu li a:hover, .nav-menu li a.active {
+    color: var(--orange);
+    border-bottom: 2px solid var(--orange);
+}
+
+/* --- LANGUAGE SWITCH (EN | ML) --- */
+.lang-switch-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lang-switch { 
+    cursor: pointer; 
+    color: var(--white); 
+    font-weight: 600; 
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.lang-switch:hover, .lang-switch.active {
+    background-color: var(--orange);
+}
+
+.divider { color: #aaa; }
+
+/* --- PAGE CONTAINERS --- */
+.container { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 60px 20px; 
+}
+
+.section-title { 
+    color: var(--navy); 
+    font-size: 32px; 
+    margin-bottom: 20px; 
+    text-align: center; 
+}
+
+.section-subtitle { 
+    text-align: center; 
+    color: var(--text-light); 
+    margin-bottom: 40px; 
+}
+
+/* --- JUSTIFIED TEXT FOR ABOUT PAGES --- */
+div[style*="background:white"] p {
+    text-align: justify !important;
+    text-justify: inter-word !important;
+}
+
+/* =========================================
+   HOME: PHOTO SLIDER (HERO)
+   ========================================= */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 450px;              /* desktop height */
+    overflow: hidden;
+    background-color: #000;     /* letterbox colour */
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    flex-direction: column;
+    text-align: center; 
+    color: white;
+}
+
+.slide.active { 
+    opacity: 1; 
+    z-index: 1; 
+}
+
+/* Photo layer (kept as a pseudo-element so the markup stays untouched) */
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.slide-1::before { background-image: url('assets/images/1.jpg'); }
+.slide-2::before { background-image: url('assets/images/2.jpg'); }
+.slide-3::before { background-image: url('assets/images/3.jpg'); }
+
+.slide-content { 
+    z-index: 2; 
+    padding: 0 20px; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7); 
+}
+
+.slide-content h1 { 
+    margin: 0; 
+    font-size: 42px; 
+    letter-spacing: 1px; 
+}
+
+.slide-content p { 
+    font-size: 20px; 
+    font-weight: 700; 
+    margin-top: 15px; 
+}
+
+/* Slide 2 & 3 Text Colours */
+.slide-2 .slide-content h1, .slide-2 .slide-content p,
+.slide-3 .slide-content h1, .slide-3 .slide-content p {
+    color: var(--maroon);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
+    font-weight: bold;
+}
+
+/* --- BUTTONS --- */
+.btn-orange {
+    display: inline-block;
+    background-color: var(--orange);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-orange:hover { 
+    background-color: #d84315; 
+    transform: translateY(-2px); 
+}
+
+/* Custom Donate Button Placement */
+#t-home-btn-donate {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    white-space: normal;
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+}
+
+#t-home-btn-donate:hover {
+    background-color: #5c0000 !important; /* Darker maroon on hover */
+}
+
+/* --- SLIDER CONTROLS --- */
+.slider-btn { 
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    background: rgba(26, 35, 126, 0.7); 
+    color: white; 
+    border: none; 
+    padding: 15px 20px; 
+    cursor: pointer; 
+    font-size: 24px; 
+    z-index: 10; 
+    transition: 0.3s; 
+}
+
+.slider-btn:hover { background: var(--orange); }
+.prev-btn { left: 0; border-radius: 0 5px 5px 0; }
+.next-btn { right: 0; border-radius: 5px 0 0 5px; }
+
+.slider-dots { 
+    position: absolute; 
+    bottom: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    z-index: 10; 
+    display: flex; 
+    gap: 10px; 
+}
+
+.dot { 
+    width: 12px; 
+    height: 12px; 
+    background: rgba(255,255,255,0.5); 
+    border-radius: 50%; 
+    cursor: pointer; 
+    transition: 0.3s; 
+}
+
+.dot.active { 
+    background: var(--orange); 
+    transform: scale(1.2); 
+}
+
+/* --- HOME: ABOUT SECTION --- */
+.about-home { 
+    background-color: var(--white); 
+    text-align: center; 
+}
+
+.about-home p { 
+    max-width: 800px; 
+    margin: 0 auto 20px; 
+    line-height: 1.8; 
+    font-size: 18px; 
+    color: #555; 
+}
+
+.read-more-link { 
+    color: var(--orange); 
+    font-weight: bold; 
+    text-decoration: none; 
+    cursor: pointer; 
+}
+
+.read-more-link:hover { text-decoration: underline; }
+
+/* --- HOME: INITIATIVES GRID --- */
+.initiatives-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+}
+
+.initiative-card { 
+    background: var(--white); 
+    padding: 30px; 
+    text-align: center; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    transition: transform 0.3s; 
+    border-top: 4px solid var(--orange); 
+}
+
+.initiative-card:hover { transform: translateY(-5px); }
+
+.initiative-card i { 
+    font-size: 40px; 
+    color: var(--navy); 
+    margin-bottom: 15px; 
+}
+
+.initiative-card h3 { 
+    color: var(--navy); 
+    margin-bottom: 10px; 
+}
+
+.initiative-card p { 
+    color: var(--text-light); 
+    font-size: 15px; 
+    line-height: 1.6; 
+}
+
+/* --- EVENTS PAGE LIST --- */
+.events-list { 
+    max-width: 800px; 
+    margin: 0 auto; 
+}
+
+.event-item { 
+    background: var(--white); 
+    display: flex; 
+    align-items: center; 
+    padding: 20px; 
+    margin-bottom: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+    border-left: 5px solid var(--navy); 
+}
+
+.event-date { 
+    background: var(--navy); 
+    color: white; 
+    padding: 15px; 
+    text-align: center; 
+    border-radius: 5px; 
+    margin-right: 20px; 
+    min-width: 70px; 
+}
+
+.event-date .day { font-size: 24px; font-weight: bold; display: block; }
+.event-date .month { font-size: 14px; text-transform: uppercase; }
+.event-details h3 { margin: 0 0 5px 0; color: var(--navy); }
+.event-details p { margin: 0; color: var(--text-light); font-size: 14px; }
+
+/* --- GALLERY PAGE MASONRY GRID --- */
+.gallery-grid { column-count: 3; column-gap: 15px; }
+
+.gallery-item { 
+    break-inside: avoid; 
+    margin-bottom: 15px; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+}
+
+.gallery-item img { 
+    width: 100%; 
+    display: block; 
+    transition: transform 0.3s; 
+}
+
+.gallery-item:hover img { transform: scale(1.05); }
+
+/* --- YEARLY REPORTS SECTION --- */
+.reports-section {
+    margin-top: 50px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 30px;
+    text-align: center; 
+}
+
+.reports-title {
+    color: var(--navy);
+    font-size: 26px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-align: center; 
+}
+
+.reports-grid {
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: center; 
+    gap: 20px;
+}
+
+.report-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--white);
+    padding: 20px 40px; 
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ddd;
+    border-left: 5px solid var(--navy);
+    transition: all 0.3s ease;
+    min-width: 250px; 
+}
+
+.report-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(26, 35, 126, 0.15);
+    background-color: var(--navy);
+}
+
+.report-card h4 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.report-card:hover h4 { color: var(--white); }
+
+/* --- EXECUTIVE COMMITTEE GALLERY --- */
+.committee-section {
+    margin-top: 50px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 30px;
+    text-align: center; 
+}
+
+.committee-grid {
+    display: flex; 
+    flex-wrap: wrap;
+    justify-content: center; 
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.committee-img-wrapper {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 4px solid var(--white);
+    transition: all 0.3s ease;
+    background-color: var(--white);
+    width: 100%;
+    max-width: 450px; 
+}
+
+.committee-img-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.committee-img-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(26, 35, 126, 0.2);
+    border-color: var(--navy);
+}
+
+.committee-img-wrapper:hover img { transform: scale(1.03); }
+
+/* --- FOOTER --- */
+.footer { 
+    background-color: var(--navy); 
+    color: white; 
+    padding: 40px 20px 20px; 
+    text-align: center; 
+}
+
+.footer-content { 
+    display: flex; 
+    justify-content: space-around; 
+    flex-wrap: wrap; 
+    max-width: 1100px; 
+    margin: 0 auto 30px; 
+    text-align: left; 
+}
+
+.footer-col { margin: 10px 20px; }
+
+.footer-col h4 { 
+    color: var(--orange); 
+    margin-bottom: 15px; 
+}
+
+.footer-col p { 
+    margin: 5px 0; 
+    color: #ccc; 
+    font-size: 14px; 
+}
+
+.social-icons a { 
+    color: white; 
+    font-size: 20px; 
+    margin-right: 15px; 
+    transition: 0.3s; 
+}
+
+.social-icons a:hover { color: var(--orange); }
+
+.footer-bottom { 
+    border-top: 1px solid rgba(255,255,255,0.1); 
+    padding-top: 20px; 
+    font-size: 13px; 
+    color: #aaa; 
+}
+
+/* =========================================
+   DONATE PAGE STYLES
+   ========================================= */
+.donation-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    margin-top: 20px;
+}
+
+.qr-card {
+    flex: 1;
+    max-width: 320px;
+    text-align: center;
+}
+
+.qr-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    border: 1px solid #eee;
+}
+
+.donation-details {
+    flex: 1.2;
+}
+
+.donation-details h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.donation-details p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* UPI ID Box */
+.upi-box {
+    background: var(--light-bg);
+    border: 2px dashed var(--orange);
+    padding: 15px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--maroon);
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    user-select: all; /* Makes it easy to copy on click */
+}
+
+/* Action Buttons */
+.contact-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-whatsapp, .btn-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 25px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-whatsapp { background-color: #25D366; }
+.btn-email { background-color: var(--navy); }
+
+.btn-whatsapp:hover, .btn-email:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); 
+    color: white;
+}
+
+/* Join Section */
+.join-section {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin-top: 40px;
+}
+
+.join-section h2 { 
+    margin-top: 0; 
+    font-size: 32px; 
+    color: var(--orange); 
+    margin-bottom: 15px;
+}
+
+.join-section p { 
+    font-size: 18px; 
+    margin-bottom: 30px; 
+    color: #ddd;
+}
+
+
+/* =========================================
+   TABLETS (≤ 1024px)
+   ========================================= */
+@media (max-width: 1024px) {
+
+    .slider-container {
+        height: auto;               /* height now follows the width */
+        aspect-ratio: 16 / 9;       /* banner shape */
+        max-height: 55vh;           /* never taller than half the screen */
+        min-height: 170px;          /* fallback for old browsers */
+    }
+
+    /* Show the ENTIRE photo, centred — black bars fill the rest */
+    .slide::before {
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+    }
+}
+
+
+/* =========================================
+   PHONES (≤ 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* 1. HEADER: Logo and Nav */
+    .header {
+        flex-direction: column;
+        padding: 15px 10px;
+        gap: 15px;
+    }
+    
+    .logo {
+        font-size: 18px; 
+        white-space: nowrap; 
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* Nav menu wraps to a second line if needed (5 items) */
+    .nav-menu {
+        flex-wrap: wrap !important; 
+        justify-content: center;
+        width: 100%;
+        gap: 10px !important; 
+    }
+    
+    .nav-menu li a {
+        font-size: 13px !important; 
+        padding: 5px;
+    }
+
+    /* 2. SLIDER */
+    .slider-container {
+        aspect-ratio: 4 / 3;        
+        max-height: 50vh;
+        min-height: 180px;
+    }
+
+    .slide-content {
+        padding: 0 10px; 
+    }
+
+    .slide-content h1 { font-size: 22px; }
+    .slide-content p { font-size: 14px; margin-top: 10px; }
+
+    /* Readability panel behind the slide 2 & 3 captions. */
+    .slide-2 .slide-content,
+    .slide-3 .slide-content {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 12px 18px;
+        border-radius: 8px;
+        max-width: 90%;
+    }
+
+    /* Donate button inside slider */
+    #t-home-btn-donate {
+        width: auto;
+        max-width: 90%;
+        padding: 11px 18px;
+        bottom: 46px;
+        line-height: 1.35;
+    }
+
+    .slider-dots { bottom: 14px; }
+    .dot { width: 10px; height: 10px; }
+    .slider-btn { padding: 8px 11px; font-size: 15px; }
+
+    /* 3. HEADINGS & TEXT */
+    .section-title {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .about-home p, 
+    div[style*="background:white"] p {
+        text-align: justify !important;
+        text-justify: inter-word !important;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    /* 4. EVENTS */
+    .event-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+    
+    .event-date {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .event-details {
+        text-align: center;
+    }
+
+    /* 5. GALLERY */
+    .gallery-grid {
+        column-count: 2; 
+    }
+
+    /* 6. FOOTER */
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .footer-col {
+        margin: 0;
+        width: 100%;
+    }
+
+    .footer-col h4, 
+    .footer-col p {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* 7. REPORTS */
+    .reports-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .report-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* 8. DONATE PAGE */
+    .donation-wrapper {
+        flex-direction: column;
+        padding: 25px 15px;
+        gap: 30px;
+    }
+    
+    .qr-card {
+        max-width: 100%;
+    }
+
+    .donation-details h3 {
+        font-size: 18px;
+    }
+
+    .upi-box {
+        font-size: 16px;
+        padding: 12px;
+        letter-spacing: 0.5px;
+    }
+    
+    .contact-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-whatsapp, .btn-email {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   SMALLEST PHONES (≤ 480px)
+   ========================================= */
+@media (max-width: 480px) {
+    .gallery-grid {
+        column-count: 1;
+    }
+
+    #t-home-btn-donate {
+        font-size: 12px !important;
+        padding: 9px 14px !important;
+    }
+}
+/* --- BANK DETAILS BOX --- */
+.bank-details {
+    background: var(--white);
+    border: 1px solid #ddd;
+    border-left: 4px solid var(--navy);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+.bank-details p {
+    margin: 6px 0 !important;
+    color: var(--text-dark) !important;
+    font-size: 15px !important;
+}
+.bank-details strong {
+    color: var(--navy);
+}

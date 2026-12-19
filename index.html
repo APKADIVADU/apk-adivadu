@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Adivadu Pravasi Koottayma</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="header">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <img src="assets/images/logo.png" alt="APK Logo" style="height: 40px; border-radius: 50%;">
+            Adivadu Pravasi Koottayma
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="donate.html">Donate/Join</a></li>
+        </ul>
+
+        <div class="lang-switch-container">
+            <span class="lang-switch active">EN</span> 
+            <span class="divider">|</span>
+            <a href="index-ml.html" class="lang-switch">ML</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (3-PHOTO SLIDER) -->
+    <div class="slider-container">
+        <!-- Slide 1 -->
+        <div class="slide slide-1 active">
+            <div class="slide-content">
+                <button id="t-home-btn-donate" class="btn-orange" style="background-color: #800000;" onclick="window.location.href='donate.html'">Donate Now / Join Us</button>
+            </div>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide slide-2">
+            <div class="slide-content">
+                <h1>A Non-Profit Organization</h1>
+                <p>By Non-Resident Natives of Adivadu</p>
+            </div>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="slide slide-3">
+            <div class="slide-content">
+                <h1>Social Service & Charity</h1>
+                <p>Together for a better tomorrow</p>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <button class="slider-btn prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="slider-btn next-btn" onclick="moveSlide(1)">&#10095;</button>
+        
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </div>
+
+    <!-- ABOUT US (SHORT SECTION) -->
+    <div class="container about-home">
+        <h2 class="section-title">About Our Organization</h2>
+        <p>Adivadu Pravasi Koottayma is a non-profit organization run by non-resident natives from Adivadu. We are dedicated to social service, community development, and supporting the homeland through collective efforts.</p>
+        <a href="about.html" class="read-more-link">Read More &rarr;</a>
+    </div>
+
+    <!-- OUR INITIATIVES GRID -->
+    <div class="container" style="background:var(--light-bg);">
+        <h2 class="section-title">Our Initiatives</h2>
+        <div class="initiatives-grid">
+            <div class="initiative-card">
+                <i class="fa-solid fa-stethoscope"></i>
+                <h3>Medical Aid</h3>
+                <p>Providing financial assistance and medical support to the underprivileged in our community.</p>
+            </div>
+            <div class="initiative-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>Educational Support</h3>
+                <p>Scholarships and educational resources for bright students facing financial difficulties.</p>
+            </div>
+            <div class="initiative-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Community Events</h3>
+                <p>Organizing cultural gatherings and community welfare programs to strengthen bonds.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Adivadu Pravasi Koottayma</h4>
+                <p>Reg. No: EKM/TC/656/2016</p>
+                <p>A non-profit social service organization by non-resident natives.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-envelope"></i> apkadivadu@gmail.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Adivadu, Kerala, India</p>
+                <p style="margin-top: 10px;"><a href="donate.html" style="color: var(--orange); font-weight: bold; text-decoration: none;">👉 Make a Donation</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/apkadivadu" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://wa.me/919567714064" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/apkadivadu" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Adivadu Pravasi Koottayma. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
